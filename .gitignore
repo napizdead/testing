@@ -1,0 +1,5 @@
+*.o
+*.so
+*.log
+*.txt
+logger_app
