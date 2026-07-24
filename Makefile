@@ -15,7 +15,13 @@ $(LIBNAME): $(LIBSRC)
 $(APPNAME): $(APPSRC) $(LIBNAME)
 	$(CPP) $(CPPFLAGS) $(APPSRC) -L. -llogger -Wl,-rpath,. -o $(APPNAME)
 
+test: $(APPNAME)
+	@echo " >>> Запуск автоматизированного теста..."
+	@printf "Первое тестовое сообщение без уровня\nmid Тестовое предупреждение\nhigh Критическая тестовая ошибка\nexit\n" | ./$(APPNAME) test_log.txt low
+	@echo: " >>>> Тестирование завершено. Содержимое журнала:"
+	@cat test_log.txt
+
 clean:
 	rm -f *.o *.so $(APPNAME) *.log
 
-.PHONY: all clean
+.PHONY: all clean test
