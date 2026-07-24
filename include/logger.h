@@ -3,6 +3,7 @@
 
 #include <string>
 #include <fstream>
+#include <mutex>
 
 enum class LogLevel 
 {
@@ -24,9 +25,11 @@ public:
 private:
     std::ofstream fileStream;
     LogLevel defaultLevel;
-
+    
     std::string getCurrentTime();
     std::string levelToString(LogLevel level);
+
+    std::mutex logMutex;
 };
 
 #endif // LOGGER_H

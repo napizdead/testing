@@ -43,6 +43,8 @@ void Logger:log(const std::string& message, LogLevel level)
     if (level < default)
         return;
 
+    std::lock_guard<std::mutex> lock(logMutex);
+
     if (fileStream.is_open())
         fileStream << '['<< levelToStr(level) << '] - ' << message << ' - (' << getTime() << ')' << std::endl;
 
