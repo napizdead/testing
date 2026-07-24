@@ -1,7 +1,7 @@
 CPP = g++
 CPPFLAGS = -std=c++17 -Wall -Wextra -pthread -I./include
 
-LIBNAME = liblog.so
+LIBNAME = liblogger.so
 APPNAME = logger_app
 
 LIBSRC = src/logger.cpp
@@ -13,7 +13,7 @@ $(LIBNAME): $(LIBSRC)
 	$(CPP) $(CPPFLAGS) -fPIC -shared $(LIBSRC) -o $(LIBNAME)
 
 $(APPNAME): $(APPSRC) $(LIBNAME)
-	$(CPP) $(CPPFLAGS) $(APPSRC) -L. -lloger -Wl,-rpath,. -o $(APPNAME)
+	$(CPP) $(CPPFLAGS) $(APPSRC) -L. -llogger -Wl,-rpath,. -o $(APPNAME)
 
 clean:
 	rm -f *.o *.so $(APPNAME) *.log

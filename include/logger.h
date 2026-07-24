@@ -5,6 +5,7 @@
 #include <fstream>
 #include <mutex>
 
+// Перечисление уровней важности сообщения
 enum class LogLevel 
 {
     low,
@@ -14,22 +15,27 @@ enum class LogLevel
 
 class Logger {
 public:
-    Logger (const std::string& filename, LogLevel defaultLevel)
+    // Библиотека при инициализации должна принимать имя файла журнала и уровень важности по умолчанию.
+    Logger(const std::string& filename, LogLevel defaultLevel);
 
+    // Деструктор файла
     ~Logger();
 
-    void setDefaultLevel(LogLevel level);
+    // Требуемая возможность менять уровень важности сообщений по умолчанию после инициализации
+    void setdefault(LogLevel level);
 
+    // Метод для записи сообщений в журнал
     void log(const std::string& message, LogLevel level);
 
 private:
     std::ofstream fileStream;
     LogLevel defaultLevel;
     
-    std::string getCurrentTime();
-    std::string levelToString(LogLevel level);
+    // Вспомогательные приватные методы
+    std::string getTime();
+    std::string levelToStr(LogLevel level);
 
-    std::mutex logMutex;
+    std::mutex logMutex; // Мьютекс для защиты файла от других потоков
 };
 
 #endif // LOGGER_H
