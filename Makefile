@@ -17,9 +17,9 @@ $(APPNAME): $(APPSRC) $(LIBNAME)
 
 test: $(APPNAME)
 	@echo " >>> Запуск автоматизированного теста..."
-	@printf "Первое тестовое сообщение без уровня\nmid Тестовое предупреждение\nhigh Критическая тестовая ошибка\nexit\n" | ./$(APPNAME) test_log.txt low
+	@printf "Первое тестовое сообщение без уровня\nmid Тестовое предупреждение\nhigh Критическая тестовая ошибка\nexit\n" | ./$(APPNAME) test.log low
 	@echo: " >>>> Тестирование завершено. Содержимое журнала:"
-	@cat test_log.txt
+	@cat test.log
 
 clean:
 	rm -f *.o *.so $(APPNAME) *.log
